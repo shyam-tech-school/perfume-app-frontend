@@ -1,0 +1,56 @@
+/**
+ * Product data for the "This season's favourites" section.
+ * Edit this list to change the featured perfumes.
+ */
+window.PRODUCTS = [
+  {
+    id: "santal-nocturne",
+    brand: "Maison Aurel",
+    name: "Santal Nocturne",
+    type: "Eau de Parfum",
+    size: "100ml",
+    rating: 4.8,
+    reviews: 126,
+    price: 5480,
+    mrp: 6450,
+    color: "#e5ddcc",
+    wishlisted: true,
+  },
+  {
+    id: "fleur-de-minuit",
+    brand: "Atelier Rosé",
+    name: "Fleur de Minuit",
+    type: "Eau de Parfum",
+    size: "50ml",
+    rating: 4.6,
+    reviews: 88,
+    price: 4200,
+    color: "#f1e6e2",
+    wishlisted: false,
+  },
+  {
+    id: "oud-ambre",
+    brand: "House of Noor",
+    name: "Oud Ambré",
+    type: "Extrait de Parfum",
+    size: "50ml",
+    rating: 4.9,
+    reviews: 142,
+    price: 8900,
+    color: "#e8ddca",
+    wishlisted: true,
+  },
+  {
+    id: "citron-vetiver",
+    brand: "Maison Aurel",
+    name: "Citron Vétiver",
+    type: "Eau de Toilette",
+    size: "100ml",
+    rating: 4.4,
+    reviews: 64,
+    price: 2760,
+    mrp: 3250,
+    color: "#f2ebd8",
+    wishlisted: false,
+  },
+];

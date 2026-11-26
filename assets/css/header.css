@@ -1,0 +1,97 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-cream);
+  transition: box-shadow .3s;
+}
+.site-header.scrolled { box-shadow: 0 1px 0 var(--c-line), 0 8px 24px rgba(0,0,0,.04); }
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  font-family: var(--f-serif);
+  font-size: 20px;
+  letter-spacing: .28em;
+  white-space: nowrap;
+}
+.logo.light { color: #fff; }
+
+.main-nav ul { display: flex; gap: 30px; }
+.main-nav a {
+  position: relative;
+  font-size: 14px;
+  color: #3a3a3a;
+  padding-block: 6px;
+  transition: color .2s;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 1px;
+  background: var(--c-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.main-nav a:hover::after,
+.main-nav a.active::after { transform: scaleX(1); }
+.main-nav a.active { color: var(--c-ink); }
+
+.header-actions { display: flex; align-items: center; gap: 18px; }
+
+.icon-btn {
+  position: relative;
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--c-ink);
+}
+.badge {
+  position: absolute;
+  top: 0; right: 0;
+  min-width: 16px; height: 16px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: transform .25s var(--ease);
+}
+.badge.bump { transform: scale(1.35); }
+
+/* Mobile menu toggle */
+.nav-toggle { display: none; flex-direction: column; gap: 5px; }
+.nav-toggle span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .3s, opacity .3s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Search bar */
+.search-bar {
+  max-height: 0;
+  overflow: hidden;
+  background: var(--c-cream);
+  transition: max-height .35s var(--ease);
+}
+.search-bar.open { max-height: 90px; }
+.search-bar input {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--c-ink);
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}

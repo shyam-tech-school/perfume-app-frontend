@@ -1,0 +1,38 @@
+:root {
+  /* Colors */
+  --c-ink: #222222;
+  --c-text: #555555;
+  --c-muted: #6f6a64;
+  --c-white: #ffffff;
+  --c-cream: #f7f5f0;
+  --c-sand: #e9e1d6;
+  --c-sand-deep: #ddd3c2;
+  --c-line: #e3ddd3;
+  --c-eyebrow: #7a5c3a;
+  --c-gold: #b9965f;
+  --c-star: #7a5c3a;
+
+  --c-hero-bg: #1a100b;
+  --c-hero-bg-2: #2a1810;
+  --c-accent: #c95a24;
+  --c-accent-hover: #b34e1d;
+  --c-accent-light: #e88050;
+  --c-hero-text: #f3ece6;
+  --c-hero-muted: #c9bdb4;
+
+  --c-footer: #252525;
+  --c-footer-head: #c9a77a;
+
+  /* Typography */
+  --f-display: "Cormorant Garamond", "Times New Roman", serif;
+  --f-serif: "Playfair Display", Georgia, serif;
+  --f-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+  --section-y: 100px;
+  --header-h: 80px;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}

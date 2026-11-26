@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Store Name] — Discover Your Signature Scent</title>
+  <meta name="description" content="Explore a curated collection of fragrances that express your personality, mood and style." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/header.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo">[STORE NAME]</a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <ul>
+          <li><a href="#top" class="active">Home</a></li>
+          <li><a href="#featured">Shop</a></li>
+          <li><a href="#collections">Men</a></li>
+          <li><a href="#collections">Women</a></li>
+          <li><a href="#collections">Unisex</a></li>
+          <li><a href="#collections">Gift Sets</a></li>
+          <li><a href="#families">Fragrance Finder</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="#featured" class="icon-btn wishlist-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+          <span class="badge" id="wishlistCount">2</span>
+        </a>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="search" placeholder="Search perfumes, brands, notes…" aria-label="Search" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="pill"><span class="dot"></span>New Collection — 2026</span>
+          <h1 class="hero-title">
+            Discover Your<br />
+            <span class="accent">Signature</span><br />
+            Scent.
+          </h1>
+          <p class="hero-text">Explore a curated collection of fragrances that express your personality, mood and style.</p>
+
+          <div class="hero-ctas">
+            <a href="#collections" class="btn btn-accent">
+              Explore Collection
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="#families" class="link-arrow light">
+              Find Your Fragrance
+              <svg width="30" height="12" viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h28M23 1l5 5-5 5"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <svg class="stat-icon" width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="5" width="10" height="8" rx="1.5"/><path d="M4 5V2.5h4V5"/></svg>
+              <div><strong data-count="5">5</strong><span>Curated<br />categories</span></div>
+            </div>
+            <div class="stat">
+              <svg class="stat-icon" width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1s4 4.5 4 7.5a4 4 0 0 1-8 0C2 5.5 6 1 6 1Z"/></svg>
+              <div><strong data-count="6">6</strong><span>Fragrance<br />families</span></div>
+            </div>
+            <div class="stat">
+              <div><span class="stars">★★★★★</span><span>Loved by fragrance<br />enthusiasts</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame" id="heroFrame">
+            <div class="hero-glow"></div>
+            <svg class="hero-bottle" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <g transform="rotate(20 60 90)">
+                <rect x="44" y="10" width="32" height="20" rx="3"/>
+                <rect x="52" y="30" width="16" height="14"/>
+                <rect x="22" y="44" width="76" height="120" rx="10"/>
+                <rect x="38" y="76" width="44" height="52"/>
+              </g>
+            </svg>
+            <span class="photo-caption">HERO PHOTO · bottle on driftwood, autumn leaves, warm low light</span>
+          </div>
+          <div class="vertical-label">
+            <span>Signature — Essence Collection</span>
+            <i class="v-line"></i>
+            <i class="v-circle"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg></a>
+        </div>
+
+        <a href="#collections" class="scroll-cue">
+          <span>Scroll to discover</span>
+          <i></i>
+        </a>
+
+        <button class="play-btn" id="playBtn" aria-pressed="false">
+          <span class="play-circle">
+            <svg class="i-play" width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
+            <svg class="i-pause" width="10" height="10" viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg>
+          </span>
+          <span class="play-label">Play Atmosphere</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ COLLECTIONS ============ -->
+    <section class="section bg-white" id="collections">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Shop by category</p>
+            <h2 class="section-title">Collections for every wearer</h2>
+          </div>
+          <a href="#featured" class="link-underline">View all perfumes</a>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card reveal">
+            <div class="ph" style="--ph:#e5ddcd"><span class="ph-label">Photo · Men’s edit</span></div>
+            <h3>Men’s Perfumes</h3>
+            <p>Woody, fresh and aromatic signatures.</p>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </article>
+          <article class="category-card reveal">
+            <div class="ph" style="--ph:#eee6db"><span class="ph-label">Photo · Women’s edit</span></div>
+            <h3>Women’s Perfumes</h3>
+            <p>Florals, musks and soft gourmands.</p>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </article>
+          <article class="category-card reveal">
+            <div class="ph" style="--ph:#e9e1d5"><span class="ph-label">Photo · Unisex edit</span></div>
+            <h3>Unisex Perfumes</h3>
+            <p>Fragrances made to be shared.</p>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </article>
+          <article class="category-card reveal">
+            <div class="ph" style="--ph:#ddd3c1"><span class="ph-label">Photo · Perfumer at work</span></div>
+            <h3>Custom Fragrances</h3>
+            <p>A scent composed around you.</p>
+            <a href="#custom" class="explore">Explore <span>→</span></a>
+          </article>
+          <article class="category-card reveal">
+            <div class="ph" style="--ph:#f0ebe3"><span class="ph-label">Photo · Gift box</span></div>
+            <h3>Perfume Gift Sets</h3>
+            <p>Beautifully boxed, ready to give.</p>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAGRANCE FAMILIES ============ -->
+    <section class="section bg-cream" id="families">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Explore by fragrance family</p>
+            <h2 class="section-title">Start with the notes you love</h2>
+          </div>
+        </div>
+
+        <div class="family-grid">
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#f1e6e2">Fl</span>
+            <div><h3>Floral</h3><p>Rose, jasmine and petals in full bloom.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#e4dccb">Wo</span>
+            <div><h3>Woody</h3><p>Sandalwood, cedar and warm resins.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#f3edd8">Ci</span>
+            <div><h3>Citrus</h3><p>Bergamot, lemon and bright zest.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#e3e7e2">Fr</span>
+            <div><h3>Fresh</h3><p>Aquatic, green and clean airy notes.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#e8dcc8">Or</span>
+            <div><h3>Oriental</h3><p>Amber, oud and glowing spice.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+          <a href="#" class="family-card reveal">
+            <span class="family-mono" style="--mono:#ece1d4">Go</span>
+            <div><h3>Gourmand</h3><p>Vanilla, tonka and edible sweetness.</p><span class="explore">Explore <span>→</span></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PERFUMES ============ -->
+    <section class="section bg-white" id="featured">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Featured perfumes</p>
+            <h2 class="section-title">This season’s favourites</h2>
+          </div>
+          <a href="#" class="link-underline">Shop all</a>
+        </div>
+
+        <!-- Product cards are rendered from assets/js/data.js -->
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ BRANDS ============ -->
+    <section class="section bg-cream" id="brands">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Featured brands</p>
+            <h2 class="section-title">The houses we carry</h2>
+          </div>
+        </div>
+
+        <div class="brand-grid reveal">
+          <div class="brand">
+            <h3>Maison Aurel</h3>
+            <p>Quiet, woody compositions built around precious sandalwood.</p>
+            <a href="#" class="explore">4 perfumes · Explore <span>→</span></a>
+          </div>
+          <div class="brand">
+            <h3>Atelier Rosé</h3>
+            <p>Modern florals and soft gourmands with a romantic edge.</p>
+            <a href="#" class="explore">2 perfumes · Explore <span>→</span></a>
+          </div>
+          <div class="brand">
+            <h3>House of Noor</h3>
+            <p>Rich ouds, ambers and attar-inspired extraits.</p>
+            <a href="#" class="explore">4 perfumes · Explore <span>→</span></a>
+          </div>
+          <div class="brand">
+            <h3>Côte Studio</h3>
+            <p>Bright citrus and fresh aquatic scents for everyday wear.</p>
+            <a href="#" class="explore">3 perfumes · Explore <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CUSTOM FRAGRANCE ============ -->
+    <section class="custom" id="custom">
+      <div class="custom-inner">
+        <div class="custom-media reveal">
+          <svg class="rings" width="116" height="116" viewBox="0 0 116 116" fill="none" stroke="currentColor" stroke-width="2"><circle cx="58" cy="58" r="56"/><circle cx="58" cy="58" r="34"/><circle cx="58" cy="58" r="12"/></svg>
+          <span class="photo-tag">PHOTO · perfumer’s organ, raw materials</span>
+        </div>
+        <div class="custom-content reveal">
+          <p class="eyebrow">Custom fragrances</p>
+          <h2>Create a Fragrance That Feels Like You.</h2>
+          <p>Tell us the notes you love, the moments you want to remember and the impression you want to leave. We’ll guide you towards a fragrance made for you.</p>
+          <a href="#" class="btn btn-dark">Explore Custom Fragrance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFFERS ============ -->
+    <section class="section bg-cream" id="offers">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Special offers</p>
+            <h2 class="section-title">Current offers</h2>
+          </div>
+          <a href="#" class="link-underline">All offers</a>
+        </div>
+
+        <div class="offer-grid">
+          <div class="offer-card reveal">
+            <h3>15% off</h3>
+            <p class="offer-desc">The Festive Edit — all Eau de Parfums</p>
+            <button class="coupon" data-code="FESTIVE15"><strong>FESTIVE15</strong><span>Valid till 31 Dec</span></button>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </div>
+          <div class="offer-card reveal">
+            <h3>₹600 off</h3>
+            <p class="offer-desc">Perfume gift sets, beautifully boxed</p>
+            <button class="coupon" data-code="GIFT600"><strong>GIFT600</strong><span>Valid till 15 Jan</span></button>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </div>
+          <div class="offer-card reveal">
+            <h3>10% off</h3>
+            <p class="offer-desc">Your first custom fragrance</p>
+            <button class="coupon" data-code="BESPOKE10"><strong>BESPOKE10</strong><span>Valid till 28 Feb</span></button>
+            <a href="#" class="explore">Explore <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section bg-white" id="testimonials">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div>
+            <p class="eyebrow">Customer stories</p>
+            <h2 class="section-title">Loved by our customers</h2>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Soft, romantic and it lasts all evening. I get asked what I’m wearing every time.”</blockquote>
+            <figcaption><strong>Ananya R.</strong> · on Fleur de Minuit</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“The sandalwood is creamy without being heavy — perfect for Bengaluru evenings.”</blockquote>
+            <figcaption><strong>Rohan M.</strong> · on Santal Nocturne</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“They listened to every detail. My custom blend feels completely mine.”</blockquote>
+            <figcaption><strong>Fatima S.</strong> · on Custom Fragrance</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo light">[STORE NAME]</a>
+          <p>A curated house of fragrances from independent and established perfumers, chosen for character and craft. [Edit business description]</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#featured">Shop all</a></li>
+            <li><a href="#families">Fragrance Finder</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#custom">Custom Fragrance</a></li>
+            <li><a href="#">About us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#collections">Men</a></li>
+            <li><a href="#collections">Women</a></li>
+            <li><a href="#collections">Unisex</a></li>
+            <li><a href="#collections">Gift Sets</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="#featured">Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>[Phone number]</li>
+            <li>[Email address]</li>
+            <li>[Store address, City, PIN]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 [Store Name]. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
