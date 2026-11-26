@@ -157,77 +157,107 @@
     items.forEach((el) => io.observe(el));
   }
 
-  /* ---------- Hero frame tilt ---------- */
-  function initTilt() {
-    const frame = $("#heroFrame");
-    if (!frame || window.matchMedia("(hover: none)").matches) return;
-    frame.addEventListener("mousemove", (e) => {
-      const r = frame.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      frame.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+  /* ---------- Hero slider ---------- */
+  function initHeroSlider() {
+    const hero = $("#hero");
+    if (!hero) return;
+    const slides = $$(".hero-slide", hero);
+    const tabs = $$(".hero-progress button", hero);
+    const current = $("#heroCurrent");
+    const DURATION = 6000;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let index = 0;
+    let timer = null;
+    let startedAt = 0;
+    let remaining = DURATION;
+
+    hero.style.setProperty("--hero-duration", DURATION + "ms");
+
+    // Load the other slide backgrounds once the page has finished loading
+    window.addEventListener("load", () => {
+      $$(".hero-bg", hero).forEach((img) => (img.loading = "eager"));
     });
-    frame.addEventListener("mouseleave", () => (frame.style.transform = ""));
-  }
 
-  /* ---------- Play Atmosphere (soft ambient drone via Web Audio) ---------- */
-  function initAtmosphere() {
-    const btn = $("#playBtn");
-    let ctx, master;
+    function schedule(ms) {
+      clearTimeout(timer);
+      remaining = ms;
+      startedAt = Date.now();
+      if (reduceMotion || hero.classList.contains("paused")) return;
+      timer = setTimeout(() => go(index + 1), ms);
+    }
 
-    function start() {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain();
-      master.gain.value = 0;
-      master.connect(ctx.destination);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 900;
-      filter.connect(master);
-
-      // warm chord: A2, E3, A3, C#4
-      [110, 164.81, 220, 277.18].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = i % 2 ? "sine" : "triangle";
-        osc.frequency.value = freq;
-        osc.detune.value = (i - 1.5) * 4;
-        g.gain.value = 0.06;
-        // slow swell per voice
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        lfo.frequency.value = 0.08 + i * 0.03;
-        lfoGain.gain.value = 0.03;
-        lfo.connect(lfoGain).connect(g.gain);
-        osc.connect(g).connect(filter);
-        osc.start();
-        lfo.start();
+    function go(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === index;
+        s.classList.toggle("is-active", active);
+        s.setAttribute("aria-hidden", String(!active));
+        $$("a, button", s).forEach((el) => (el.tabIndex = active ? 0 : -1));
       });
-
-      master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 2);
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === index));
+        t.classList.toggle("done", i < index);
+        // restart the progress-bar animation
+        const bar = $("i", t);
+        bar.style.animation = "none";
+        void bar.offsetWidth;
+        bar.style.animation = "";
+      });
+      current.textContent = String(index + 1).padStart(2, "0");
+      schedule(DURATION);
     }
 
-    function stop() {
-      if (!master) return;
-      const m = master;
-      m.gain.cancelScheduledValues(ctx.currentTime);
-      m.gain.setValueAtTime(m.gain.value, ctx.currentTime);
-      m.gain.linearRampToValueAtTime(0, ctx.currentTime + 1);
-      setTimeout(() => m.disconnect(), 1100);
-      master = null;
+    function pause() {
+      if (hero.classList.contains("paused")) return;
+      clearTimeout(timer);
+      remaining -= Date.now() - startedAt;
+      hero.classList.add("paused");
     }
 
-    btn.addEventListener("click", () => {
-      const playing = btn.getAttribute("aria-pressed") === "true";
-      btn.setAttribute("aria-pressed", String(!playing));
-      $(".play-label", btn).textContent = playing ? "Play Atmosphere" : "Pause Atmosphere";
-      try {
-        playing ? stop() : start();
-      } catch {
-        /* audio unsupported — UI state only */
+    function resume() {
+      if (!hero.classList.contains("paused")) return;
+      hero.classList.remove("paused");
+      schedule(Math.max(remaining, 400));
+    }
+
+    tabs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+
+    hero.addEventListener("mouseenter", pause);
+    hero.addEventListener("mouseleave", resume);
+    hero.addEventListener("focusin", pause);
+    hero.addEventListener("focusout", resume);
+    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
+
+    // Arrow keys while focus is inside the hero
+    hero.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    });
+
+    // Touch swipe
+    let touchX = null;
+    hero.addEventListener("touchstart", (e) => {
+      touchX = e.touches[0].clientX;
+      pause();
+    }, { passive: true });
+    hero.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) {
+        hero.classList.remove("paused");
+        go(index + (dx < 0 ? 1 : -1));
+      } else {
+        resume();
       }
     });
+
+    // "+" buttons on the product cards
+    $$(".add-btn", hero).forEach((btn) =>
+      btn.addEventListener("click", () => toast(`${btn.dataset.name} added to bag`))
+    );
+
+    go(0);
   }
 
   /* ---------- Init ---------- */
@@ -237,7 +267,6 @@
     initWishlist();
     initCoupons();
     initReveal();
-    initTilt();
-    initAtmosphere();
+    initHeroSlider();
   });
 })();

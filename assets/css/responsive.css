@@ -25,9 +25,6 @@
   .main-nav a { display: block; padding: 12px 0; font-size: 16px; }
   .main-nav a::after { display: none; }
 
-  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual { max-width: 560px; }
-
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .brand-grid { grid-template-columns: repeat(2, 1fr); }
   .offer-grid { grid-template-columns: 1fr 1fr; }
@@ -47,16 +44,6 @@
 
   .logo { font-size: 16px; letter-spacing: .2em; }
   .header-actions { gap: 6px; }
-
-  .hero { padding-top: 48px; }
-  .hero-title { margin: 28px 0 24px; }
-  .hero-ctas { gap: 24px; }
-  .hero-stats { grid-template-columns: 1fr 1fr; row-gap: 20px; padding: 20px; }
-  .stat:nth-child(3) { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
-  .vertical-label { display: none; }
-  .hero-bottom { grid-template-columns: 1fr auto; row-gap: 28px; }
-  .scroll-cue { display: none; }
-  .play-label { display: none; }
 
   .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   .section-head.center { align-items: center; }

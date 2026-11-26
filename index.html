@@ -8,12 +8,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/variables.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/header.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
   <link rel="stylesheet" href="assets/css/sections.css" />
   <link rel="stylesheet" href="assets/css/footer.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
@@ -61,83 +62,97 @@
 
   <main>
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <span class="pill"><span class="dot"></span>New Collection — 2026</span>
-          <h1 class="hero-title">
-            Discover Your<br />
-            <span class="accent">Signature</span><br />
-            Scent.
-          </h1>
-          <p class="hero-text">Explore a curated collection of fragrances that express your personality, mood and style.</p>
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured fragrances">
 
-          <div class="hero-ctas">
-            <a href="#collections" class="btn btn-accent">
-              Explore Collection
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-            <a href="#families" class="link-arrow light">
-              Find Your Fragrance
-              <svg width="30" height="12" viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h28M23 1l5 5-5 5"/></svg>
-            </a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <svg class="stat-icon" width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="5" width="10" height="8" rx="1.5"/><path d="M4 5V2.5h4V5"/></svg>
-              <div><strong data-count="5">5</strong><span>Curated<br />categories</span></div>
-            </div>
-            <div class="stat">
-              <svg class="stat-icon" width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1s4 4.5 4 7.5a4 4 0 0 1-8 0C2 5.5 6 1 6 1Z"/></svg>
-              <div><strong data-count="6">6</strong><span>Fragrance<br />families</span></div>
-            </div>
-            <div class="stat">
-              <div><span class="stars">★★★★★</span><span>Loved by fragrance<br />enthusiasts</span></div>
+      <!-- Slide 1 -->
+      <article class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+        <img class="hero-bg" src="assets/images/hero/coast.jpg" alt="Sunlit beach with gentle waves at golden hour" fetchpriority="high" />
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="hero-title">Some places<br />stay with you.</h1>
+            <p class="hero-sub">Wild coast. Warm skin. A scent to return to.</p>
+            <div class="hero-ctas">
+              <a href="#featured" class="btn btn-light">Explore the collection</a>
+              <a href="#featured" class="btn-circle" aria-label="Explore the collection">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
             </div>
           </div>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="hero-frame" id="heroFrame">
-            <div class="hero-glow"></div>
-            <svg class="hero-bottle" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
-              <g transform="rotate(20 60 90)">
-                <rect x="44" y="10" width="32" height="20" rx="3"/>
-                <rect x="52" y="30" width="16" height="14"/>
-                <rect x="22" y="44" width="76" height="120" rx="10"/>
-                <rect x="38" y="76" width="44" height="52"/>
-              </g>
-            </svg>
-            <span class="photo-caption">HERO PHOTO · bottle on driftwood, autumn leaves, warm low light</span>
-          </div>
-          <div class="vertical-label">
-            <span>Signature — Essence Collection</span>
-            <i class="v-line"></i>
-            <i class="v-circle"></i>
+          <p class="hero-script">Bottled<br />&nbsp;&nbsp;&nbsp;escape</p>
+          <div class="hero-card">
+            <img src="assets/images/hero/card-amber-2.jpg" alt="Citron Vétiver perfume bottle in sunlight" loading="lazy" />
+            <div class="hero-card-body">
+              <h3>Citron Vétiver</h3>
+              <p>Eau de Toilette · 100 ml</p>
+              <strong>₹2,760</strong>
+            </div>
+            <button class="add-btn" data-name="Citron Vétiver" aria-label="Add Citron Vétiver to bag">+</button>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="container hero-bottom">
-        <div class="socials">
-          <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg></a>
+      <!-- Slide 2 -->
+      <article class="hero-slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+        <img class="hero-bg" src="assets/images/hero/forest.jpg" alt="Sun filtering through a quiet pine forest" loading="lazy" />
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h2 class="hero-title">Walk where<br />the cedar grows.</h2>
+            <p class="hero-sub">Sandalwood, moss and morning light, worn close.</p>
+            <div class="hero-ctas">
+              <a href="#families" class="btn btn-light">Explore woody notes</a>
+              <a href="#families" class="btn-circle" aria-label="Explore woody notes">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <p class="hero-script">Into<br />&nbsp;&nbsp;&nbsp;the woods</p>
+          <div class="hero-card">
+            <img src="assets/images/hero/card-amber.jpg" alt="Santal Nocturne perfume bottle on linen" loading="lazy" />
+            <div class="hero-card-body">
+              <h3>Santal Nocturne</h3>
+              <p>Eau de Parfum · 100 ml</p>
+              <strong>₹5,480</strong>
+            </div>
+            <button class="add-btn" data-name="Santal Nocturne" aria-label="Add Santal Nocturne to bag">+</button>
+          </div>
         </div>
+      </article>
 
-        <a href="#collections" class="scroll-cue">
-          <span>Scroll to discover</span>
-          <i></i>
-        </a>
+      <!-- Slide 3 -->
+      <article class="hero-slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+        <img class="hero-bg" src="assets/images/hero/amber.jpg" alt="Amber perfume bottle glowing in warm sunlight on linen" loading="lazy" />
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h2 class="hero-title">Golden hour,<br />bottled.</h2>
+            <p class="hero-sub">Amber, oud and glowing spice for long evenings.</p>
+            <div class="hero-ctas">
+              <a href="#featured" class="btn btn-light">Shop the extraits</a>
+              <a href="#featured" class="btn-circle" aria-label="Shop the extraits">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <p class="hero-script">Warm<br />&nbsp;&nbsp;&nbsp;&amp; glowing</p>
+          <div class="hero-card">
+            <img src="assets/images/hero/card-amber-2.jpg" alt="Oud Ambré perfume bottle in golden light" loading="lazy" style="object-position: 30% 20%" />
+            <div class="hero-card-body">
+              <h3>Oud Ambré</h3>
+              <p>Extrait de Parfum · 50 ml</p>
+              <strong>₹8,900</strong>
+            </div>
+            <button class="add-btn" data-name="Oud Ambré" aria-label="Add Oud Ambré to bag">+</button>
+          </div>
+        </div>
+      </article>
 
-        <button class="play-btn" id="playBtn" aria-pressed="false">
-          <span class="play-circle">
-            <svg class="i-play" width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>
-            <svg class="i-pause" width="10" height="10" viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg>
-          </span>
-          <span class="play-label">Play Atmosphere</span>
-        </button>
+      <!-- Slide controls -->
+      <div class="container hero-controls">
+        <span class="hero-count"><b id="heroCurrent">01</b> / 03</span>
+        <div class="hero-progress" role="tablist" aria-label="Choose slide">
+          <button role="tab" aria-selected="true" aria-label="Slide 1"><i></i></button>
+          <button role="tab" aria-selected="false" aria-label="Slide 2"><i></i></button>
+          <button role="tab" aria-selected="false" aria-label="Slide 3"><i></i></button>
+        </div>
       </div>
     </section>
 
